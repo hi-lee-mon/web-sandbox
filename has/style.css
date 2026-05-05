@@ -1,0 +1,34 @@
+.space {
+  display: block;
+  padding-bottom: 1rem;
+}
+
+.card {
+  padding: 1rem;
+  border: 1px solid;
+
+  & .title {
+    font-size: 1.25rem;
+    font-weight: bold;
+  }
+
+  &:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* 画像を含むカードだけ横並びレイアウトにする */
+.card:has(.card-image) {
+  display: flex;
+  gap: 1rem;
+}
+
+/* 直後(+)にあるinputが無効なとき、ラベルの色を変える */
+label:has(+ input:disabled) {
+  color: red;
+}
+
+/* チェック済みのチェックボックスを含むリスト項目を装飾する */
+li:has(input:checked) {
+  background: #e8f5e9;
+}
