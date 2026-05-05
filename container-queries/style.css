@@ -1,0 +1,40 @@
+.space {
+  display: block;
+  padding-bottom: 1rem;
+}
+
+.card {
+  padding: 1rem;
+  border: 1px solid;
+
+  & .title {
+    font-size: 1.25rem;
+    font-weight: bold;
+    flex-basis: 100%;
+    padding-right: 1rem
+  }
+
+  &:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.border {
+  width: 600px;
+  border-bottom: 1px solid red;
+  margin-bottom: 1rem;
+}
+
+/* 親要素をコンテナとして宣言する(borderやpaddingは原則含めないほうが良さそう。理由はwrapperのコンテンツ幅が基準になるためborderやpaddingを持たせると直感と反した動きになりそう) */
+.card-wrapper {
+  container-type: inline-size;
+  /* @container cardのように指定するために必要。なくても良い。ない場合は一番近い親に従う */
+  container-name: card;
+}
+
+/* コンテナの幅に応じてレイアウトを変える */
+@container card (min-width: 600px) {
+  .card {
+    display: flex;
+  }
+}
